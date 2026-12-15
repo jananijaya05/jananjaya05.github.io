@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Janani M | Data Analyst Portfolio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --teal: #145B58;
+      --cream: #F4F0E5;
+      --sage: #A7BDB0;
+      --dark: #282D2B;
+      --white: #FFFEFA;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--dark);
+      line-height: 1.7;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--white);
+      padding: 18px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 12px #0000000a;
+    }
+
+    .logo {
+      color: var(--teal);
+      font-size: 23px;
+      font-weight: 700;
+    }
+
+    nav ul {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+
+    nav a:hover {
+      color: var(--teal);
+    }
+
+    section {
+      padding: 85px 10%;
+      scroll-margin-top: 75px;
+    }
+
+    .hero {
+      min-height: 570px;
+      display: flex;
+      align-items: center;
+      background: var(--cream);
+    }
+
+    .hero-content {
+      max-width: 750px;
+    }
+
+    .tag {
+      color: var(--teal);
+      font-weight: 700;
+      letter-spacing: 2px;
+      font-size: 13px;
+      text-transform: uppercase;
+    }
+
+    h1, h2 {
+      font-family: 'Playfair Display', serif;
+    }
+
+    h1 {
+      font-size: clamp(42px, 7vw, 68px);
+      line-height: 1.15;
+      margin: 18px 0;
+    }
+
+    h1 span {
+      color: var(--teal);
+    }
+
+    .hero p {
+      max-width: 600px;
+      font-size: 17px;
+      color: #555D58;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 28px;
+      padding: 12px 25px;
+      background: var(--teal);
+      color: white;
+      border-radius: 5px;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #0D4442;
+      transform: translateY(-2px);
+    }
+
+    .section-title {
+      font-size: 36px;
+      color: var(--teal);
+      margin-bottom: 28px;
+    }
+
+    .about {
+      background: var(--white);
+    }
+
+    .about p {
+      max-width: 800px;
+      color: #555D58;
+      font-size: 16px;
+    }
+
+    .skills {
+      background: var(--cream);
+    }
+
+    .skill-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+    }
+
+    .skill {
+      background: var(--white);
+      padding: 19px;
+      border-left: 4px solid var(--teal);
+      border-radius: 5px;
+      font-weight: 600;
+    }
+
+    .internship {
+      background: var(--white);
+    }
+
+    .intern-card {
+      background: var(--cream);
+      padding: 28px;
+      border-radius: 8px;
+      border-left: 5px solid var(--teal);
+      max-width: 800px;
+    }
+
+    .intern-card h3 {
+      color: var(--teal);
+      font-size: 21px;
+    }
+
+    .date {
+      color: #737C75;
+      font-size: 14px;
+      margin: 5px 0 12px;
+    }
+
+    .projects {
+      background: var(--cream);
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 22px;
+    }
+
+    .project-card {
+      background: var(--white);
+      padding: 27px;
+      border-radius: 8px;
+      border-top: 4px solid var(--teal);
+      transition: 0.3s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px #0000000c;
+    }
+
+    .project-card h3 {
+      color: var(--teal);
+      font-size: 19px;
+      margin-bottom: 12px;
+    }
+
+    .project-card p {
+      color: #555D58;
+      font-size: 14px;
+      margin-bottom: 15px;
+    }
+
+    .tech {
+      color: var(--teal);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .contact {
+      background: var(--teal);
+      color: var(--white);
+      text-align: center;
+    }
+
+    .contact .section-title {
+      color: var(--white);
+    }
+
+    .contact p {
+      margin: 10px 0;
+    }
+
+    .contact a {
+      color: #E5DDBF;
+      font-weight: 600;
+    }
+
+    footer {
+      background: #103F3D;
+      color: #E7E9E2;
+      text-align: center;
+      padding: 18px;
+      font-size: 13px;
+    }
+
+    @media (max-width: 650px) {
+      nav {
+        padding: 15px 5%;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      nav ul {
+        gap: 14px;
+        flex-wrap: wrap;
+        justify-content: center;
+        font-size: 13px;
+      }
+
+      section {
+        padding: 65px 7%;
+      }
+
+      .hero {
+        min-height: 480px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <div class="logo">Janani M.</div>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#internship">Internship</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <div class="tag">Data Analyst Portfolio</div>
+      <h1>Hello, I'm <span>Janani M</span></h1>
+      <p>
+        B.Com Graduate | Aspiring Data Analyst
+        <br>
+        Interested in transforming data into meaningful insights
+        using Python, SQL and Excel.
+      </p>
+      <a href="#projects" class="btn">Explore My Projects</a>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <h2 class="section-title">About Me</h2>
+    <p>
+      I am a B.Com graduate with a strong interest in Data Analytics.
+      I have hands-on experience with Python, SQL, MySQL, MongoDB
+      and Excel through practical projects and training.
+      I enjoy working with data, solving problems and discovering
+      useful insights. I am currently pursuing Data Analytics
+      training at Ocean Academy.
+    </p>
+  </section>
+
+  <section class="skills" id="skills">
+    <h2 class="section-title">Technical Skills</h2>
+
+    <div class="skill-grid">
+      <div class="skill">Python</div>
+      <div class="skill">SQL & MySQL</div>
+      <div class="skill">MS Excel</div>
+      <div class="skill">Pandas & NumPy</div>
+      <div class="skill">Data Cleaning</div>
+      <div class="skill">Exploratory Data Analysis</div>
+      <div class="skill">Matplotlib & Seaborn</div>
+      <div class="skill">MongoDB</div>
+      <div class="skill">Git & GitHub</div>
+    </div>
+  </section>
+
+  <section class="internship" id="internship">
+    <h2 class="section-title">Internship Experience</h2>
+
+    <div class="intern-card">
+      <h3>Data Analytics Intern</h3>
+      <div class="date">Ocean Academy | October 2026 – November 2026</div>
+      <p>
+        Gained practical experience in SQL, Python and Excel
+        for data analysis. Practiced data handling, data cleaning
+        and SQL queries through hands-on tasks.
+      </p>
+    </div>
+  </section>
+
+  <section class="projects" id="projects">
+    <h2 class="section-title">Featured Projects</h2>
+
+    <div class="project-grid">
+
+      <div class="project-card">
+        <h3>Retail Sales & Customer Analysis</h3>
+        <p>
+          Analyzed retail sales data using MySQL.
+          Created SQL queries with joins, CTEs, subqueries
+          and window functions to identify revenue trends,
+          top customers and category performance.
+        </p>
+        <div class="tech">MySQL | MySQL Workbench</div>
+      </div>
+
+      <div class="project-card">
+        <h3>E-Commerce Management System</h3>
+        <p>
+          Developed Python-based database functions
+          to manage users, products and orders.
+          Implemented data validation and duplicate-record handling.
+        </p>
+        <div class="tech">Python | MongoDB</div>
+      </div>
+
+      <div class="project-card">
+        <h3>Library Management System</h3>
+        <p>
+          Created a database-driven system to manage
+          books and student records with add, view,
+          search, update and delete operations.
+        </p>
+        <div class="tech">Python | MongoDB</div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <h2 class="section-title">Let's Connect</h2>
+    <p>Interested in connecting and exploring opportunities.</p>
+
+    <p>Email:
+      <a href="mailto:JananiJaya05@gmail.com">
+        JananiJaya05@gmail.com
+      </a>
+    </p>
+
+    <p>LinkedIn:
+      <a href="https://linkedin.com/in/janani-murugan-040589290"
+         target="_blank" rel="noopener noreferrer">
+        View LinkedIn Profile
+      </a>
+    </p>
+
+    <p>GitHub:
+      <a href="https://github.com/jananjaya05"
+         target="_blank" rel="noopener noreferrer">
+        View GitHub Profile
+      </a>
+    </p>
+  </section>
+
+  <footer>
+    © 2026 Janani M. All Rights Reserved.
+  </footer>
+
+</body>
+</html>
